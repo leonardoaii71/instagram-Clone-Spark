@@ -1,39 +1,58 @@
- ##**Informe:**
-- Versión: 0.0.5
-- 35% completados
+# Instagram Clone Spark
 
-# instagram-Clone-Spark
-----------
-**Red Social sobre fotografías**
---------------------------------
-El sistema a desarrollar estará enfocado a al proceso de intercambio de imágenes por
-parte de los usuarios registrados, utilizando su teléfono inteligente, la aplicación web debe
-estar optimizada para presentarse en dichos equipos. El proyecto a desarrollar estará muy
-realizado funcionalidad con el sitio : https://www.instagram.com/
+## What this is
 
-----------
+**Instagram Clone Spark** is a Java-based photo-sharing social network inspired by Instagram. It supports user accounts, profiles, photo posts, timelines, followers, comments, likes, tags, and image uploads.
 
-**Los requerimientos que debe contener el sistema son:**
- -  El sistema debe permitir registrar nuevos usuarios, donde se indique nombre, usuario
-único, correo electrónico único, foto de perfil y descripción, dicho usuario será creado con
-un perfil básico que permite la interacción con el sistema a las funcionalidades básicas. Si
-el usuario permite acceso publico, cualquier visitante o usuario registrado podrá ver el
-perfil y las fotos publicadas, de lo contrario únicamente los usuarios que este último tenga
-asociados. Se debe permitir modificar el perfil del usuario.
- -  La funcionalidad de subir las fotos debe ser sencilla, se selecciona la imagen, se
-indican las etiquetas, etiquetamos a los usuarios que son amigos nuestros para luego
-publicar. La publicación será mostrada en el mural del usuario en orden descendente, el
-más nuevo al viejo.
- -  En nuestra linea de tiempo (timeline), debemos visualizar todas las publicaciones que
-han realizado las personas que estamos siguiendo, en el orden descendente. Cada
-usuario puede interactuar con una foto, indicando un comentario y/o asignado un “like”.
-Asignar un “like” o agregar un comentario debe notificar al usuario dueño de la publicación
-de dicho evento por la plataforma.
- -  La aplicación debe estar optimizada para visualizarse en un dispositivo móvil, desde el
-navegador.
- -  Las fotos publicadas debemos permitir modificar los aspectos generales, descripción,
-etiquetas y borrar comentarios no deseados. En caso de no querer la foto permitir borrar
-la publicación.
- -  Cada formulario utilizado debe hacer uso de las validaciones de sus campos ya sea
-utilizando JavaScript (mostrando todos los errores de una sola vez de manera elegante),
-HTML 5 y desde el servidor.
+### Stack
+
+- **Language:** Java 8
+- **Framework / runtime:** Spark Java 2.3
+- **Template engine:** FreeMarker
+- **Data:** Hibernate 5 JPA with H2 Database
+- **Frontend:** HTML, CSS, JavaScript, and Bootstrap 3
+- **Notable libraries:** Gson, Jersey 2.22, SLF4J
+
+## How it's organized
+
+```text
+src/main/java/com/parcial2_grupo7/
+  main/       Spark routes, application entry point, JSON utilities
+  Clases/     JPA entities for users, posts, comments, and tags
+  Servicios/  Database operations and entity maintenance classes
+
+src/main/resources/
+  META-INF/   JPA persistence configuration
+  template/   FreeMarker pages for profiles, timelines, and posts
+  Recursos/   Bootstrap, CSS, JavaScript, fonts, and images
+  timeline.html  Static timeline placeholder
+
+web/WEB-INF/
+  web.xml     Servlet 3.1 configuration for the REST endpoint
+```
+
+**How it fits together:** `Main.java` initializes the H2 database and registers Spark routes for authentication, profiles, timelines, posts, comments, follows, and likes. JPA entities in `Clases` are persisted through `GestionDB.java` and maintenance services, while FreeMarker templates render the web interface.
+
+## How to run it
+
+This project uses Gradle and the Java 8 toolchain.
+
+```bash
+git clone https://github.com/leonardoaii71/instagram-Clone-Spark.git
+cd instagram-Clone-Spark
+./gradlew run
+```
+
+The persistence unit connects to an H2 TCP database at:
+
+```text
+jdbc:h2:tcp://localhost/~/pruebaImg
+```
+
+Start H2 in TCP mode before launching the application, and ensure Java 8 is available.
+
+## Try asking
+
+- How can I replace the H2 configuration in `persistence.xml` with an embedded database?
+- What routes in `Main.java` implement posts, comments, followers, and likes?
+- Which features listed in the README are not yet implemented?
