@@ -50,9 +50,3 @@ jdbc:h2:tcp://localhost/~/pruebaImg
 ```
 
 Start H2 in TCP mode before launching the application, and ensure Java 8 is available.
-
-## Try asking
-
-- How can I replace the H2 configuration in `persistence.xml` with an embedded database?
-- What routes in `Main.java` implement posts, comments, followers, and likes?
-- Which features listed in the README are not yet implemented?
